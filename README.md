@@ -1,16 +1,26 @@
-# dawafast
+# Dawa-Fast
 
-A new Flutter project.
+An early-stage Flutter app skeleton built on GetX. It has a splash screen, an app shell, and the base classes that screens build on.
 
-## Getting Started
+## Stack
 
-This project is a starting point for a Flutter application.
+- Flutter with GetX for state, routing and dependency injection
+- Dio for the HTTP client (`lib/base/dio`)
+- Firebase Cloud Messaging, local notifications and Remote Config
+- English and Arabic strings (`lib/local`)
 
-A few resources to get you started if this is your first Flutter project:
+## Structure
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- `lib/base`: base controller, repository, view and bindings classes
+- `lib/fcm`: push notification and deep link handling
+- `lib/local`: translations
+- `lib/screens`: one folder per screen, each with its controller and bindings
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run
+
+```bash
+flutter pub get
+flutter run
+```
+
+Firebase needs your own `google-services.json` (Android) and `GoogleService-Info.plist` (iOS). The project targets Dart 2.19, so use a matching Flutter SDK.
