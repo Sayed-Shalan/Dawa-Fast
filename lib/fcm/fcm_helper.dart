@@ -50,7 +50,6 @@ class FCMHelper {
 
   Future<String?> getFCMToken() async {
     String? token = await FirebaseMessaging.instance.getToken();
-    debugPrint("FCM TOKEN IS $token");
     return token;
   }
 
