@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
@@ -24,14 +23,6 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 /// Global Vars ******************************
 var pref = Get.put(AppPreferences());
-class MyHttpOverrides extends HttpOverrides{
-  @override
-  HttpClient createHttpClient(SecurityContext? context){
-    return super.createHttpClient(context)
-      ..badCertificateCallback = (X509Certificate cert, String host, int port)=> true;
-  }
-}
-
 /// Start Main ********************************
 main() {
   initApp();
@@ -40,7 +31,6 @@ main() {
 /// init app
 initApp() async {
   WidgetsFlutterBinding.ensureInitialized();
-  HttpOverrides.global = MyHttpOverrides();
 
   await FirebaseHelper.init();
   await pref.init(); // init GetStorage.
